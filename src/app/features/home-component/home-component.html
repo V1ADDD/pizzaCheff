@@ -1,0 +1,232 @@
+<header>
+  <div class="logo">
+    <img
+      alt="logo"
+      class="logo__image"
+      height="69"
+      ngSrc="/assets/images/logo.png"
+      priority
+      width="69"
+    />
+    <h2 class="logo__text">Pizza Cheff</h2>
+  </div>
+  <nav class="nav">
+    <ul>
+      <li>Пиццы</li>
+      <li>Напитки</li>
+      <li>Доставка и оплата</li>
+      <li>Контакты</li>
+    </ul>
+  </nav>
+  <nav
+    class="burger-menu"
+    tabindex="0"
+    [class.active]="isBurgerMenuActiveSig()"
+    (click)="toggleBurgerMenu($event)"
+    (keydown)="toggleBurgerMenu($event)"
+  >
+    <div class="burger-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="burger-nav">
+      <li tabindex="0" (click)="closeBurgerMenu()" (keydown)="closeBurgerMenu()">Напитки</li>
+      <li tabindex="0" (click)="closeBurgerMenu()" (keydown)="closeBurgerMenu()">Пиццы</li>
+      <li tabindex="0" (click)="closeBurgerMenu()" (keydown)="closeBurgerMenu()">
+        Доставка и оплата
+      </li>
+      <li tabindex="0" (click)="closeBurgerMenu()" (keydown)="closeBurgerMenu()">Контакты</li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <article class="article">
+    <div class="article__content">
+      <h1>Самая вкусная пицца в мире только в Pizza Cheff</h1>
+      <div class="article__cards">
+        <div class="card">
+          <img
+            alt="bake"
+            class="card__image"
+            height="59"
+            ngSrc="/assets/images/article_1.png"
+            priority
+            width="59"
+          />
+          <div class="card__context">
+            <h2>Лучшее тесто</h2>
+            <p>Мы создаем тесто только из отборной итальянской муки наивысшего качества</p>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            alt="cook"
+            class="card__image"
+            height="59"
+            ngSrc="/assets/images/article_2.png"
+            priority
+            width="59"
+          />
+          <div class="card__context">
+            <h2>Лучшие повара</h2>
+            <p>Пиццы готовят самые профессиональные итальянские повара</p>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            alt="quality"
+            class="card__image"
+            height="59"
+            ngSrc="/assets/images/article_3.png"
+            priority
+            width="59"
+          />
+          <div class="card__context">
+            <h2>Гарантия качества</h2>
+            <p>Наша пиццерия получила множество наград и признаний по всему миру</p>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            alt="reciepy"
+            class="card__image"
+            height="59"
+            ngSrc="/assets/images/article_4.png"
+            priority
+            width="59"
+          />
+          <div class="card__context">
+            <h2>Отборные рецепты</h2>
+            <p>Мы используем рецепты от мировых лидеров в изготовлении пиццы</p>
+          </div>
+        </div>
+      </div>
+      <button type="button">Выбрать пиццу</button>
+    </div>
+    <div class="article__image-container">
+      <img alt="main" height="342" ngSrc="/assets/images/article_main.png" priority width="520" />
+    </div>
+  </article>
+  <section class="section">
+    <h2>Выберите свою любимую пиццу</h2>
+    <div class="section__cards">
+      @for (pizza of pizzasSig(); track $index) {
+        <div class="section__card">
+          <img
+            alt="{{ pizza.name }}"
+            height="152"
+            ngSrc="{{ pizza.imagePath }}"
+            priority
+            tabindex="0"
+            width="214"
+            (click)="openImageLightbox(pizza.imagePath)"
+            (keydown)="openImageLightbox(pizza.imagePath)"
+          />
+          <h3>{{ pizza.name }}</h3>
+          <p>
+            @for (content of pizza.contents; track $index) {
+              {{ content + ($last ? '' : ',') }}
+            }
+          </p>
+          <button type="button">В корзину</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (selectedImageSig()) {
+    <div
+      class="lightbox"
+      tabindex="0"
+      (click)="closeImageLightbox()"
+      (keydown)="closeImageLightbox()"
+    >
+      <div
+        class="lightbox__content"
+        tabindex="0"
+        (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()"
+      >
+        <img
+          alt="fullscreen"
+          class="lightbox__image"
+          height="152"
+          priority
+          width="214"
+          [ngSrc]="selectedImageSig()!"
+        />
+        <button
+          class="lightbox__close"
+          tabindex="0"
+          type="button"
+          (click)="closeImageLightbox()"
+          (keydown)="closeImageLightbox()"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+  }
+</main>
+
+<footer class="footer">
+  <div class="footer__text">
+    <h2>Хватит думать! Доставим заказ за 30 минут!</h2>
+    <p>
+      Мы гарантированно доставим вашу пиццу за 30 минут с момента оформления заказа. Если мы
+      опоздаем даже на 1 минуту - вы получаете весь заказ бесплатно и ваучер на скидку на следующий
+      заказ. Мы гордимся нашим сервисом и сделаем всё, чтобы наш клиент был доволен и не остался
+      голодный!
+    </p>
+  </div>
+  <form class="footer__form" [formGroup]="orderForm" (ngSubmit)="submitOrder()">
+    <input
+      name="name"
+      placeholder="Ваше имя"
+      [formControl]="nameControl"
+      (keydown)="restrictDots($event)"
+    />
+    @if (nameControl.invalid && (nameControl.dirty || nameControl.touched)) {
+      <div class="error-message">
+        <p>
+          @if (nameControl.errors?.['required']) {
+            Имя обязательно
+          } @else if (nameControl.errors?.['minlength']) {
+            Имя должно быть не менее 2 символов
+          }
+        </p>
+      </div>
+    }
+
+    <input name="address" placeholder="Адрес доставки" [formControl]="addressControl" />
+    @if (addressControl.invalid && (addressControl.dirty || addressControl.touched)) {
+      <div class="error-message">
+        <p>
+          @if (addressControl.errors?.['required']) {
+            Адрес обязателен
+          } @else if (addressControl.errors?.['minlength']) {
+            Адрес должен быть не менее 5 символов
+          }
+        </p>
+      </div>
+    }
+
+    <input name="phone" placeholder="Телефон" [formControl]="phoneControl" />
+    @if (phoneControl.invalid && (phoneControl.dirty || phoneControl.touched)) {
+      <div class="error-message">
+        <p>
+          @if (phoneControl.errors?.['required']) {
+            Телефон обязателен
+          } @else if (phoneControl.errors?.['pattern']) {
+            Некорректный формат телефона
+          }
+        </p>
+      </div>
+    }
+    <button type="submit" [class.disabled]="orderForm.invalid">Оформить заказ</button>
+  </form>
+  <div class="footer__image">
+    <img alt="footer" height="454" ngSrc="/assets/images/footer.png" priority width="410" />
+  </div>
+</footer>
