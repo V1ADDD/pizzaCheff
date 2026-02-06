@@ -6,4 +6,8 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/home-component/home-component').then((comp) => comp.HomeComponent),
   },
+  {
+    path: '**',
+    redirectTo: 'home'
+  }
 ];

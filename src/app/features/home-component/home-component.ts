@@ -132,7 +132,7 @@ export class HomeComponent implements OnInit {
     this.selectedImageSig.set(null);
   }
 
-  public toggleBurgerMenu(event: MouseEvent): void {
+  public toggleBurgerMenu(event: MouseEvent | KeyboardEvent): void {
     const target = event.target as HTMLElement;
     if (
       target.classList.contains('burger-icon') ||

@@ -48,6 +48,7 @@
     "@types/express": "^5.0.1",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^20.17.19",
+    "angular-cli-ghpages": "^3.0.2",
     "angular-eslint": "21.0.1",
     "eslint": "^9.39.1",
     "jasmine-core": "~5.9.0",
