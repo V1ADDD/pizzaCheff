@@ -16,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(routes),
     provideClientHydration(withEventReplay()),
-    provideImgixLoader('http://localhost:4200/'),
+    provideImgixLoader('https://poetic-genie-91f26c.netlify.app/'),
     provideHttpClient(withFetch()),
   ],
 };
